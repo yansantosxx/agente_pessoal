@@ -28,6 +28,57 @@ export const appConfigSchema = z.object({
 
 export type AppConfig = z.infer<typeof appConfigSchema>;
 
+const defaultConnectors: ConnectorConfig[] = [
+  {
+    id: "openclaw",
+    kind: "openclaw",
+    displayName: "OpenClaw Gateway",
+    enabled: false,
+    permissions: ["read"],
+    config: {},
+  },
+  {
+    id: "telegram",
+    kind: "telegram",
+    displayName: "Telegram",
+    enabled: false,
+    permissions: ["read", "write-reversible"],
+    config: {},
+  },
+  {
+    id: "whatsapp",
+    kind: "whatsapp",
+    displayName: "WhatsApp dedicado",
+    enabled: false,
+    permissions: ["read", "write-reversible"],
+    config: {},
+  },
+  {
+    id: "google-calendar",
+    kind: "google-calendar",
+    displayName: "Google Calendar",
+    enabled: false,
+    permissions: ["read", "write-reversible"],
+    config: {},
+  },
+  {
+    id: "open-finance",
+    kind: "open-finance",
+    displayName: "Open Finance pessoal",
+    enabled: false,
+    permissions: ["read"],
+    config: {},
+  },
+  {
+    id: "llm",
+    kind: "llm",
+    displayName: "Provedor de modelo",
+    enabled: false,
+    permissions: ["read"],
+    config: {},
+  },
+];
+
 export function defaultConfig(homeDir: string): AppConfig {
   const appDir = join(homeDir, ".agente_pessoal");
 
@@ -48,7 +99,7 @@ export function defaultConfig(homeDir: string): AppConfig {
       allowTaxFiling: false,
       requireConfirmationForWrites: true,
     },
-    connectors: [],
+    connectors: defaultConnectors,
   });
 }
 

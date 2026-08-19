@@ -40,6 +40,24 @@ A configuração local será criada em `~/.agente_pessoal`. O arquivo de exemplo
 | `docs` | Arquitetura, operação, segurança e integrações |
 | `.github/workflows` | Validação contínua e releases |
 
+## Gerar artefatos
+
+Em Linux ou macOS, o pacote reproduzível pode ser gerado com:
+
+```bash
+bash scripts/build/package.sh
+```
+
+O resultado ficará em `release/`, acompanhado de `SHA256SUMS`. O pacote contém o núcleo compilado, o SDK, o conector OpenClaw, os scripts de instalação e a documentação, mas não inclui `node_modules`, dados locais ou segredos.
+
+O instalador Windows é gerado em um runner Windows com Inno Setup:
+
+```powershell
+.\\scripts\\build\\package-windows.ps1
+```
+
+O arquivo `.exe` não é fabricado no Linux atual porque requer a cadeia de build Windows/Inno Setup. O workflow de CI para gerar esse artefato está documentado em `docs/RELEASE.md`; ele será publicado em uma release versionada quando a permissão de workflows do GitHub estiver disponível.
+
 ## Conectores previstos
 
 A integração OpenClaw será o adaptador de orquestração. WhatsApp e Telegram serão canais autenticados e restritos ao proprietário. Google Calendar usará OAuth com escopo mínimo e confirmação para alterações. Open Finance será conectado inicialmente pelo fluxo pessoal do Meu Pluggy, somente para contas próprias e em modo de leitura, ou por um provedor comercial quando o produto evoluir para múltiplos usuários.

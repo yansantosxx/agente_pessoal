@@ -37,7 +37,9 @@ INITIALIZE="${INITIALIZE:-S}"
 mkdir -p "${INSTALL_DIR}" "${DEFAULT_BIN_DIR}"
 cp -R "${PROJECT_ROOT}/packages" "${INSTALL_DIR}/"
 cp -R "${PROJECT_ROOT}/scripts" "${INSTALL_DIR}/"
-cp "${PROJECT_ROOT}/package.json" "${PROJECT_ROOT}/pnpm-lock.yaml" "${PROJECT_ROOT}/pnpm-workspace.yaml" "${INSTALL_DIR}/"
+cp "${PROJECT_ROOT}/package.json" "${PROJECT_ROOT}/pnpm-lock.yaml" "${PROJECT_ROOT}/pnpm-workspace.yaml" "${PROJECT_ROOT}/tsconfig.json" "${PROJECT_ROOT}/tsconfig.base.json" "${PROJECT_ROOT}/.env.example" "${PROJECT_ROOT}/README.md" "${INSTALL_DIR}/"
+find "${INSTALL_DIR}" -type d -name node_modules -prune -exec rm -rf {} +
+find "${INSTALL_DIR}" -type f -name '*.tsbuildinfo' -delete
 
 cd "${INSTALL_DIR}"
 pnpm install --prod=false
