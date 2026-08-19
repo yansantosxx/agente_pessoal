@@ -16,7 +16,7 @@
 
 ## Instalador Windows gerado
 
-O arquivo `release/agente_pessoal_setup_0.1.0.exe` foi gerado com NSIS, contém o bundle da CLI, `node.exe` oficial para Windows x64, launcher e documentação. O conteúdo interno foi inspecionado com 7-Zip. A assinatura de código ainda não foi aplicada; antes de distribuição pública, o arquivo deve ser assinado e publicado com hash.
+O arquivo `release/agente_pessoal_setup_0.1.0.exe` foi gerado com NSIS, contém o bundle da CLI, `node.exe` oficial para Windows x64, launcher e documentação. O instalador agora possui páginas gráficas de boas-vindas, diretório, progresso e finalização, além de mensagens de sucesso/erro, `install.log` persistente e opção de executar o diagnóstico. O conteúdo interno foi inspecionado com 7-Zip. A assinatura de código ainda não foi aplicada; antes de distribuição pública, o arquivo deve ser assinado e publicado com hash.
 
 ## Próxima etapa
 

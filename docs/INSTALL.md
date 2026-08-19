@@ -2,7 +2,16 @@
 
 ## Windows
 
-A versão distribuível será o arquivo `agente_pessoal_setup_<versão>.exe`, gerado pelo workflow de release. O instalador cria o diretório do programa, instala o launcher e oferece a inicialização do perfil local. O arquivo de configuração e os segredos ficam no perfil do usuário, não no diretório de instalação.
+A versão distribuível é o arquivo `agente_pessoal_setup_<versão>.exe`. O instalador abre um assistente gráfico tradicional com telas de boas-vindas, escolha do diretório, progresso, mensagem de sucesso/erro e opção de executar o diagnóstico ao final. Ele copia o bundle e o runtime Node, cria atalhos, inicializa o perfil local e registra cada etapa.
+
+Os logs ficam em dois locais:
+
+| Log | Caminho |
+|---|---|
+| Instalação | `%LOCALAPPDATA%\\agente_pessoal\\install.log` |
+| Aplicação | `%USERPROFILE%\\.agente_pessoal\\logs\\app.log` |
+
+Se a janela apresentar uma falha, não feche imediatamente: copie o conteúdo da mensagem e envie os dois arquivos de log. O desinstalador remove o programa e os atalhos, mas preserva `%USERPROFILE%\\.agente_pessoal` para não apagar dados pessoais sem confirmação.
 
 ## Ubuntu
 
