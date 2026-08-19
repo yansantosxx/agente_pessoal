@@ -12,7 +12,11 @@
 | Pacote Linux `.tar.gz` | Gerado | Checksum SHA-256 validado; sem `node_modules` ou dados locais |
 | Pacote `.zip` | Gerado | Checksum SHA-256 validado |
 | Docker | Configurado | Não construído neste sandbox porque não há Docker instalado |
-| Instalador Windows `.exe` | Manifesto configurado | Não construído neste sandbox porque não há runner Windows/Inno Setup |
+| Instalador Windows `.exe` | Gerado e validado | NSIS nativo no Linux; PE32/NSIS, header MZ e SHA-256 verificados |
+
+## Instalador Windows gerado
+
+O arquivo `release/agente_pessoal_setup_0.1.0.exe` foi gerado com NSIS, contém o bundle da CLI, `node.exe` oficial para Windows x64, launcher e documentação. O conteúdo interno foi inspecionado com 7-Zip. A assinatura de código ainda não foi aplicada; antes de distribuição pública, o arquivo deve ser assinado e publicado com hash.
 
 ## Próxima etapa
 

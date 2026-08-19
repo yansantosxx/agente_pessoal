@@ -15,9 +15,11 @@ O usuário deve extrair o pacote, executar o instalador correspondente e inicial
 
 ## Instalador Windows
 
-O build do `.exe` exige um runner Windows com Node.js 22, pnpm 11 e Inno Setup 6. O script `scripts/build/package-windows.ps1` instala dependências, compila o workspace, chama `installer/windows/agente_pessoal.iss` e valida a existência do arquivo final.
+O build nativo usa NSIS no Linux. O script `scripts/build/package-windows-native.sh` instala as dependências, gera um bundle único da CLI, baixa o `node.exe` oficial compatível com a versão mínima do projeto, verifica o SHA-256 do download e chama `installer/windows/agente_pessoal.nsi`. O resultado é `release/agente_pessoal_setup_<versão>.exe`, acompanhado por um checksum portátil.
 
-A distribuição pública deverá assinar o instalador com certificado de código e publicar hashes. Antes da venda do produto, o instalador também deverá ter processo de atualização segura, rollback e política de suporte.
+O instalador inclui o runtime Node, o bundle da CLI, o launcher, README e documentação. Assim, a máquina Windows não precisa ter Node instalado. O instalador cria o perfil em `%USERPROFILE%\\.agente_pessoal`; os dados não são colocados dentro do diretório do programa.
+
+Também existe um script de build em runner Windows, `scripts/build/package-windows.ps1`, usando Inno Setup. A distribuição pública deverá assinar o instalador com certificado de código e publicar hashes. Antes da venda do produto, o instalador também deverá ter processo de atualização segura, rollback e política de suporte.
 
 ## GitHub Actions
 

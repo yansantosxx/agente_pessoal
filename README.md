@@ -50,13 +50,22 @@ bash scripts/build/package.sh
 
 O resultado ficará em `release/`, acompanhado de `SHA256SUMS`. O pacote contém o núcleo compilado, o SDK, o conector OpenClaw, os scripts de instalação e a documentação, mas não inclui `node_modules`, dados locais ou segredos.
 
-O instalador Windows é gerado em um runner Windows com Inno Setup:
+O instalador Windows pode ser gerado diretamente em Linux com NSIS:
+
+```bash
+sudo apt-get install -y nsis
+pnpm package:windows:native
+```
+
+O script baixa o `node.exe` oficial correspondente ao requisito do projeto, verifica o SHA-256, cria um bundle único da CLI e gera `release/agente_pessoal_setup_<versão>.exe`. O instalador leva o runtime Node empacotado, portanto o usuário Windows não precisa instalar Node separadamente.
+
+Também existe o caminho de build em runner Windows:
 
 ```powershell
 .\\scripts\\build\\package-windows.ps1
 ```
 
-O arquivo `.exe` não é fabricado no Linux atual porque requer a cadeia de build Windows/Inno Setup. O workflow de CI para gerar esse artefato está documentado em `docs/RELEASE.md`; ele será publicado em uma release versionada quando a permissão de workflows do GitHub estiver disponível.
+O workflow de CI para gerar o artefato em release está documentado em `docs/RELEASE.md`; ele depende da permissão GitHub para publicar workflows.
 
 ## Conectores previstos
 
