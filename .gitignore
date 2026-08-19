@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+out/
+release/
+coverage/
+*.tsbuildinfo
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+config/local.*
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local data and logs
+data/
+logs/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Installer temporary files
+installer/work/
+installer/output/
+
+# OpenClaw state and credentials
+.openclaw/
+**/.openclaw/
+openclaw.json
+**/credentials/

@@ -1,0 +1,18 @@
+services:
+  agente-pessoal:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: agente_pessoal:local
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      AGENTE_PESSOAL_ENV: server
+      OPENCLAW_GATEWAY_URL: ${OPENCLAW_GATEWAY_URL:-http://host.docker.internal:18789}
+    volumes:
+      - agente_pessoal_data:/home/agente/.agente_pessoal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  agente_pessoal_data:

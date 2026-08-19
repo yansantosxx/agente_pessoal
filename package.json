@@ -1,0 +1,35 @@
+{
+  "name": "agente_pessoal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agente pessoal modular, local-first e preparado para nuvem.",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsx packages/core/src/cli.ts",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -b --pretty false",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "connector:doctor": "tsx packages/core/src/cli.ts doctor",
+    "connector:init": "tsx packages/core/src/cli.ts init",
+    "connector:status": "tsx packages/core/src/cli.ts status"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "eslint": "^9.20.0",
+    "prettier": "^3.5.3",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  }
+}

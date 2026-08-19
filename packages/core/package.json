@@ -1,0 +1,18 @@
+{
+  "name": "@agente-pessoal/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "agente-pessoal": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@agente-pessoal/connector-sdk": "workspace:*",
+    "zod": "^3.24.2"
+  }
+}
