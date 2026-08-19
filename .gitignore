@@ -41,6 +41,7 @@ Thumbs.db
 # Installer temporary files
 installer/work/
 installer/output/
+.cache/
 
 # OpenClaw state and credentials
 .openclaw/
