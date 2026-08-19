@@ -7,6 +7,8 @@ dist/
 build/
 out/
 release/
+!scripts/build/
+!scripts/build/**
 coverage/
 *.tsbuildinfo
 
